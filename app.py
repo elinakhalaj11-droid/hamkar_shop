@@ -1,7 +1,14 @@
+import os
 from flask import Flask, render_template, request, redirect, url_for, session, flash
 from markupsafe import escape
 
-app = Flask(__name__)
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+app = Flask(
+    __name__,
+    template_folder=os.path.join(BASE_DIR, "templates")
+)
+
 app.secret_key = "change-this-to-a-long-random-secret"
 
 # نمونه‌های نمایشی؛ قبل از فروش واقعی، موجودی، قیمت و مجوز فروش را بررسی کنید.
