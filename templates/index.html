@@ -1,28 +1,310 @@
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>همکار شاپ</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>همکار شاپ | فروشگاه آنلاین</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Vazirmatn', sans-serif;
+    background: #080816;
+    color: #fff;
+}
+
+header {
+    background: #101020;
+    border-bottom: 1px solid #292044;
+    padding: 20px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    color: #a78bfa;
+    font-size: 25px;
+    font-weight: 900;
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #ddd;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: #a78bfa;
+}
+
+.cart {
+    background: linear-gradient(90deg,#9333ea,#6366f1);
+    color: white;
+    padding: 12px 22px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.hero {
+    margin: 55px 8%;
+    min-height: 340px;
+    padding: 65px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-radius: 28px;
+    background:
+    radial-gradient(circle at 85% 20%,#7137c955,transparent 35%),
+    linear-gradient(120deg,#17112f,#10182d,#111126);
+    border: 1px solid #54328a;
+    box-shadow: 0 0 50px #7137c922;
+}
+
+.hero span {
+    color: #c4b5fd;
+    margin-bottom: 15px;
+}
+
+.hero h1 {
+    font-size: clamp(30px,5vw,48px);
+    font-weight: 900;
+    margin-bottom: 18px;
+}
+
+.hero h1 strong {
+    color: #a78bfa;
+}
+
+.hero p {
+    color: #c1c1d5;
+    font-size: 17px;
+    line-height: 2;
+}
+
+.hero-button {
+    display: inline-block;
+    width: fit-content;
+    margin-top: 25px;
+    padding: 13px 28px;
+    background: linear-gradient(90deg,#9333ea,#6366f1);
+    border-radius: 12px;
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+}
+
+.products {
+    padding: 35px 8% 85px;
+}
+
+.section-title {
+    margin-bottom: 35px;
+}
+
+.section-title h2 {
+    font-size: 29px;
+    margin-bottom: 10px;
+}
+
+.section-title p {
+    color: #9999b5;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+    gap: 25px;
+}
+
+.product {
+    background: #141426;
+    border: 1px solid #292944;
+    border-radius: 22px;
+    padding: 22px;
+    transition: .3s;
+}
+
+.product:hover {
+    transform: translateY(-9px);
+    border-color: #9b5cff;
+    box-shadow: 0 12px 35px #9333ea33;
+}
+
+.product-icon {
+    height: 155px;
+    border-radius: 16px;
+    background: linear-gradient(135deg,#302052,#191c39);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 70px;
+    margin-bottom: 22px;
+}
+
+.product h3 {
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+
+.product p {
+    color: #aaaac1;
+    line-height: 1.9;
+    min-height: 55px;
+}
+
+.price {
+    color: #c4a2ff;
+    font-size: 20px;
+    font-weight: 800;
+    margin: 18px 0;
+}
+
+.buy {
+    display: block;
+    text-align: center;
+    padding: 13px;
+    border-radius: 12px;
+    background: linear-gradient(90deg,#9333ea,#6366f1);
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.buy:hover {
+    filter: brightness(1.25);
+}
+
+footer {
+    background: #101020;
+    border-top: 1px solid #292044;
+    padding: 35px;
+    text-align: center;
+    color: #9999b5;
+}
+
+footer strong {
+    color: #a78bfa;
+}
+
+@media(max-width:650px) {
+    header {
+        padding: 15px 5%;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    nav {
+        gap: 15px;
+    }
+
+    .hero {
+        margin: 25px 5%;
+        padding: 35px 22px;
+    }
+
+    .products {
+        padding: 25px 5% 55px;
+    }
+}
+</style>
 </head>
+
 <body>
-    <h1>به همکار شاپ خوش آمدید</h1>
 
-    <h2>محصولات فروشگاه</h2>
+<header>
+    <div class="logo">✦ همکار شاپ</div>
 
-    <div>
-        {% for product in products %}
-        <div>
-            <h3>{{ product.name }}</h3>
-            <p>{{ product.description }}</p>
-            <p>قیمت: {{ "{:,}".format(product.price) }} تومان</p>
-            <a href="{{ url_for('product', product_id=product.id) }}">
-                مشاهده محصول
-            </a>
-        </div>
-        {% endfor %}
+    <nav>
+        <a href="#">خانه</a>
+        <a href="#products">محصولات</a>
+    </nav>
+
+    <a class="cart" href="{{ url_for('cart') }}">
+        🛒 سبد خرید
+    </a>
+</header>
+
+<section class="hero">
+    <span>✦ به دنیای خرید آنلاین خوش آمدید</span>
+
+    <h1>
+        خرید متفاوت با <strong>همکار شاپ</strong>
+    </h1>
+
+    <p>
+        محصولات مورد علاقه‌ات رو پیدا کن و از خریدت لذت ببر.
+        <br>
+        تجربه‌ای جذاب، سریع و آسان!
+    </p>
+
+    <a href="#products" class="hero-button">
+        مشاهده محصولات ←
+    </a>
+</section>
+
+<section class="products" id="products">
+
+    <div class="section-title">
+        <h2>✨ محصولات فروشگاه</h2>
+        <p>محصولات موجود در فروشگاه ما</p>
     </div>
 
-    <a href="{{ url_for('cart') }}">سبد خرید</a>
+    <div class="product-grid">
+
+        {% for product in products %}
+
+        <div class="product">
+
+            <div class="product-icon">🛍️</div>
+
+            <h3>{{ product.name }}</h3>
+
+            <p>{{ product.description }}</p>
+
+            <div class="price">
+                {{ "{:,.0f}".format(product.price) }} تومان
+            </div>
+
+            <a class="buy"
+               href="{{ url_for('product', product_id=product.id) }}">
+                مشاهده محصول
+            </a>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+<footer>
+    <strong>✦ همکار شاپ</strong>
+    <p>تمامی حقوق محفوظ است © 2026</p>
+</footer>
+
 </body>
 </html>
