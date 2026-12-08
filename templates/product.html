@@ -1,0 +1,51 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ product.name }} | همکار شاپ</title>
+    <style>
+        body {
+            background: #100e20;
+            color: white;
+            font-family: Tahoma, sans-serif;
+            text-align: center;
+            padding: 50px 15px;
+        }
+        .card {
+            background: #1b1830;
+            border: 1px solid #7545e8;
+            border-radius: 20px;
+            padding: 35px;
+            max-width: 450px;
+            margin: auto;
+        }
+        h1 { color: #b58aff; }
+        .price {
+            color: #b58aff;
+            font-size: 25px;
+            font-weight: bold;
+        }
+        a {
+            display: inline-block;
+            background: linear-gradient(90deg, #9333ea, #6366f1);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 12px;
+            text-decoration: none;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>{{ product.name }}</h1>
+        <p>{{ product.description }}</p>
+        <p class="price">
+            {{ "{:,}".format(product.price) }} تومان
+        </p>
+        <a href="/">بازگشت به فروشگاه</a>
+    </div>
+</body>
+</html>
