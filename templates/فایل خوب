@@ -1,0 +1,15 @@
+ADS_DB = os.path.join(BASE_DIR, "ads.db")
+
+def init_ads_db():
+    with sqlite3.connect(ADS_DB) as conn:
+        conn.execute("""
+            CREATE TABLE IF NOT EXISTS ads (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                amount INTEGER NOT NULL,
+                title TEXT NOT NULL,
+                description TEXT NOT NULL,
+                product_name TEXT NOT NULL
+            )
+        """)
+
+init_ads_db()
