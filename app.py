@@ -12,7 +12,7 @@ app = Flask(
 app.secret_key = "change-this-to-a-long-random-secret"
 
 # نمونه‌های نمایشی؛ قبل از فروش واقعی، موجودی، قیمت و مجوز فروش را بررسی کنید.
-PRODUCTS = [    {"id": 6, "name": "تی‌شرت اسپرت", "category": "clothes", "price": 250000, "description": "تی‌شرت اسپرت روزمره", "tag": "پوشاک"},
+PRODUCTS = [    {"id": 6, "name": "تی‌شرت اسپرت", "category": "clothes", "price": 3000000, "description": "تی‌شرت اسپرت روزمره", "tag": "پوشاک"},
     {"id": 7, "name": "هودی مشکی", "category": "clothes", "price": 650000, "description": "هودی گرم و راحت", "tag": "پوشاک"},
     {"id": 8, "name": "شلوار جین", "category": "clothes", "price": 550000, "description": "شلوار جین روزمره", "tag": "پوشاک"},
     {"id": 1, "name": "مجموعه پیچ‌گوشتی خانگی", "category": "tools", "price": 450000, "description": "مجموعه کاربردی برای تعمیرات سبک خانگی.", "tag": "ابزار فیزیکی"},
